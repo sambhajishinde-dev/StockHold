@@ -13,7 +13,7 @@ public sealed class Warehouse
 
     public string Name { get; private set; } = string.Empty;
 
-    public string code { get; private set; } = string.Empty;
+    public string Code { get; private set; } = string.Empty;
 
     public String Location { get; private set; } = string.Empty;
 

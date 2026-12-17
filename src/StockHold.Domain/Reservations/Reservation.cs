@@ -29,17 +29,19 @@ public sealed class Reservation
     public DateTime? CancelledAtUtc { get; private set; }
     public DateTime? ExpiredAtUtc { get; private set; }
 
+    public long StockBalanceId { get; private set; }
+
     private Reservation()
     {
     }
 
-    public Reservation(long tenantId, long stockBalancedId, long customerId, int quantity,DateTime utcNow)
+    public Reservation(long tenantId, long StockBalancedId, long customerId, int quantity,DateTime utcNow)
     {
         if (tenantId <= 0)
         {
             throw new DomainException("Invalid tenant.");
         }
-        if (stockBalancedId <= 0)
+        if (StockBalancedId <= 0)
         {
             throw new DomainException("Invalid stock balanced.");
         }
@@ -54,7 +56,7 @@ public sealed class Reservation
         Id = Guid.NewGuid();
 
         TenantId = tenantId;
-        StockBalancedId = stockBalancedId;
+        StockBalancedId = StockBalancedId;
         CustomerId = customerId;
         Quantity = quantity;
 
