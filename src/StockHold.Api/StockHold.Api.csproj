@@ -20,8 +20,4 @@
     <ProjectReference Include="..\StockHold.Infrastructure\StockHold.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
 </Project>
