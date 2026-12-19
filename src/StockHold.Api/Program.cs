@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using StockHold.Infrastructure.Persistence;
-
+using StockHold.Api.ExceptionHandlers;
+using StockHold.Api.Services;
 using StockHold.Application.Abstractions;
 using StockHold.Application.Inventory.Queries.GetStockAvailability;
+using StockHold.Domain.Exceptions;
+using StockHold.Infrastructure.Persistence;
 using StockHold.Infrastructure.Persistence.Repositories;
-using StockHold.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 builder.Services.AddOpenApi();
+
+
+
+
+
+
+
+
+
+
+
 
 // Configure SQL Server and EF Core.
 
@@ -48,8 +60,49 @@ if (tenantId <= 0)
 builder.Services.AddSingleton<ITenantContext>(
     new DevelopmentTenantContext(tenantId));
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
+
+
+
+
+////testing
+
+//if (app.Environment.IsDevelopment())
+//{
+//    app.MapOpenApi();
+
+//    app.MapGet(
+//        "/api/v1/debug/unexpected",
+//        IResult () => throw new InvalidOperationException(
+//            "Testing unexpected exception"));
+
+//    app.MapGet(
+//        "/api/v1/debug/business-rule",
+//        IResult () => throw new DomainException(
+//            "Insufficient available stock"));
+
+//    app.MapGet(
+//        "/api/v1/debug/concurrency",
+//        IResult () => throw new DbUpdateConcurrencyException(
+//            "Testing concurrency conflict"));
+//}
+////testing
+
+
+
+
+
+
+
+
+
+
 
 // Configure the HTTP request pipeline.
 
