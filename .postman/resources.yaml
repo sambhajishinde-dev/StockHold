@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: e06b9574-ca3f-42c3-a36b-3b0e12287390
+
+localResources:
+  specs:
+    - ../src/StockHold.Api/obj/Debug/net10.0/EndpointInfo/StockHold.Api.json
